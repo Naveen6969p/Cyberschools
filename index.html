@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta charset="UTF-8">
 <title>Cyber Schools | Hacker Training Institute</title>
 
@@ -32,10 +34,11 @@ to{transform:scale(1.1)}
 }
 
 /* ===== NAVBAR ===== */
-/* ================= NAVBAR ================= */
+/* ================= NAVBAR BASE ================= */
 nav{
   position: fixed;
   top: 0;
+  left: 0;
   width: 100%;
   height: 85px;
   display: flex;
@@ -77,21 +80,28 @@ nav{
 }
 
 /* ================= LOGO ================= */
-/* ================= LOGO ================= */
 .nav-brand img{
   height: 62px;
-  width: auto;
   border-radius: 18px;
-  object-fit: contain;
-
   background: rgba(0,255,204,0.08);
   padding: 6px;
-
   box-shadow:
     0 0 15px #00ffcc88,
     0 0 35px #00ffcc55;
-
   animation: logoPulse 2s ease-in-out infinite;
+}
+
+@keyframes logoPulse{
+  0%,100%{
+    box-shadow:
+      0 0 15px #00ffcc88,
+      0 0 35px #00ffcc55;
+  }
+  50%{
+    box-shadow:
+      0 0 30px #00ffcc,
+      0 0 65px #00ffccaa;
+  }
 }
 
 /* ================= BRAND TEXT ================= */
@@ -104,7 +114,7 @@ nav{
   white-space: nowrap;
 }
 
-/* ================= NAV LINKS ================= */
+/* ================= NAV LINKS (DESKTOP) ================= */
 nav ul{
   list-style: none;
   display: flex;
@@ -145,56 +155,66 @@ nav a:hover::after{
 
 /* ================= HAMBURGER ================= */
 .hamburger{
-  display:none;
-  flex-direction:column;
-  gap:6px;
-  cursor:pointer;
-  position: relative;
-  z-index: 2000;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
 }
 
 .hamburger span{
-  width:28px;
-  height:3px;
-  background:#00ffcc;
-  box-shadow:0 0 8px #00ffcc;
+  width: 28px;
+  height: 3px;
+  background: #00ffcc;
+  box-shadow: 0 0 8px #00ffcc;
 }
 
-/* ================= MOBILE ================= */
-@media(max-width:768px){
+/* ================= MOBILE FIX (REAL FIX) ================= */
+@media screen and (max-width: 768px){
 
   nav{
     padding: 0 25px;
   }
 
-  .hamburger{
-    display:flex;
-  }
-
+  /* hide desktop menu */
   nav ul{
-    position:absolute;
-    top:100%;
-    left:0;
-    width:100%;
-    background:#000;
-
-    flex-direction:column;
-    align-items:center;
-
-    max-height:0;
-    overflow:hidden;
-    transition: max-height 0.4s ease;
-    border-bottom:2px solid #00ffcc33;
+    position: absolute;
+    top: 85px;
+    left: 0;
+    width: 100%;
+    background: #000;
+    flex-direction: column;
+    align-items: center;
+    display: none;
+    border-bottom: 2px solid rgba(0,255,204,0.25);
   }
 
   nav li{
-    margin:18px 0;
+    margin: 18px 0;
   }
 
+  /* show hamburger */
+  .hamburger{
+    display: flex;
+  }
+
+  /* toggle open */
   nav.open ul{
-    max-height:500px;
+    display: flex;
   }
 }
+
+/* ================= HARD DESKTOP OVERRIDE ================= */
+@media screen and (min-width: 769px){
+  .hamburger{
+    display: none !important;
+  }
+
+  nav ul{
+    display: flex !important;
+    position: static !important;
+  }
+}
+
 
 /* ===== HERO ===== */
 .hero{
@@ -717,6 +737,7 @@ line{
   animation:swing 12s ease-in-out infinite;
 }
 
+
 </style>
 </head>
 
@@ -1114,8 +1135,7 @@ function submitForm(){
 
 
 function toggleMenu(){
-  document.getElementById("main-nav")
-    .classList.toggle("open");
+  document.getElementById("main-nav").classList.toggle("open");
 }
 </script>
 
@@ -1123,6 +1143,6 @@ function toggleMenu(){
 
 
 
+
 </body>
 </html>
-
